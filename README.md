@@ -1,7 +1,6 @@
 # Zippto Night Owl🦉: Are Late-Night Orders Making or Losing Money?
 
-[![Live Dashboard](https://shields.io)](https://streamlit.app)
-[![Full Report](https://shields.io)](REPORT.md)
+**[🚀 Live Interactive Dashboard](https://streamlit.app)** | **[📄 Full Report & CFO Memo](REPORT.md)**
 
 > **Executive Summary (3-Line Submission):**
 > 1. **Night orders currently lose ₹21.52 each** after fixed store costs (vs. **+₹97.17** for day orders): stores average **33 orders/night** against a **47-order break-even** threshold.
