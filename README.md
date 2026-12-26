@@ -1,6 +1,6 @@
 # Zippto Night Owl🦉: Are Late-Night Orders Making or Losing Money?
 
-**[🚀 Live Interactive Dashboard]([https://streamlit.app](https://zippto-night-owl-analysis-dtom6lqfh9pbhwefmssqn7.streamlit.app/))** | **[📄 Full Report & CFO Memo](REPORT.md)**
+**[🚀 Live Interactive Dashboard](https://zippto-night-owl-analysis-dtom6lqfh9pbhwefmssqn7.streamlit.app/)** | **[📄 Full Report & CFO Memo](REPORT.md)**
 
 > **Executive Summary (3-Line Submission):**
 > 1. **Night orders currently lose ₹21.52 each** after fixed store costs (vs. **+₹97.17** for day orders): stores average **33 orders/night** against a **47-order break-even** threshold.
@@ -28,7 +28,7 @@ Zippto, a 10-minute grocery delivery app, launched midnight-to-4:00 AM IST deliv
    * Validated randomization (`21,098` treatment vs. `20,902` control; Chi-square SRM `p = 0.34`) and measured causal impact using **Welch's t-test, Mann-Whitney U, 5,000-resample Bootstrap CIs, Delta Method, and CUPED** (`experiment_readout.csv`).
    * Tested weekly **novelty decay** (`novelty_weekly.csv`), **daytime halo effects** via matched Difference-in-Differences (`halo_effect.csv`), and built a **4-week Monte Carlo demand forecast** by city (`night_forecast.csv`).
 4. **Gate 4 — Interactive Dashboard & "Ask the Data" (`app.py`):**
-   * Built and deployed a live [Streamlit Dashboard]([https://streamlit.app](https://zippto-night-owl-analysis-dtom6lqfh9pbhwefmssqn7.streamlit.app/)) with dynamic filters (City, Hour Band, Week, Experiment Group), drill-down tables, and a natural-language **"Ask the Data"** query interface powered by an anonymized pre-aggregated dataset (`dashboard_data.parquet`).
+   * Built and deployed a live [Streamlit Dashboard](https://zippto-night-owl-analysis-dtom6lqfh9pbhwefmssqn7.streamlit.app/) with dynamic filters (City, Hour Band, Week, Experiment Group), drill-down tables, and a natural-language **"Ask the Data"** query interface powered by an anonymized pre-aggregated dataset (`dashboard_data.parquet`).
 5. **Gate 5 — Executive Synthesis & AI Judgment (`REPORT.md`):**
    * Delivered a 1-page **CFO Memo**, full reference tables for **M1–M4 + Bonus**, and an honest **AI Judgment Log** documenting verification checks and edge-case corrections.
 
