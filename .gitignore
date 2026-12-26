@@ -221,3 +221,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Competition datasets
+*.zip
+orders.csv
+orders_clean.csv
+customers.csv
+experiment_assignment.csv
+
