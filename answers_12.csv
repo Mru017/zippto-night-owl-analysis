@@ -1,0 +1,35 @@
+q,question,answer,sql
+1,Delivered orders after cleaning (16 weeks),316981,SELECT COUNT(*) FROM orders
+2,"Net GMV by city since launch, ranked",city=Bengaluru | net_gmv=32123771.74; city=Mumbai | net_gmv=29164027.49; city=Gurugram | net_gmv=17017372.66; city=Hyderabad | net_gmv=16815852.52,"SELECT city, ROUND(SUM(gmv - refund_amount), 2) AS net_gmv
+FROM since GROUP BY city ORDER BY net_gmv DESC"
+3,Night share of orders since launch (%),16.89,"SELECT ROUND(100.0 * AVG(is_night), 2) FROM since"
+4,"AOV since launch, night vs day",part=night | aov=475.08; part=day | aov=575.3,"SELECT CASE is_night WHEN 1 THEN 'night' ELSE 'day' END AS part, ROUND(AVG(gmv), 2) AS aov
+FROM since GROUP BY is_night ORDER BY is_night DESC"
+5,"On-time % since launch, night vs day",part=night | on_time_pct=80.31; part=day | on_time_pct=66.58,"SELECT CASE is_night WHEN 1 THEN 'night' ELSE 'day' END AS part,
+       ROUND(100.0 * AVG(delivered_minutes <= promised_minutes), 2) AS on_time_pct
+FROM since GROUP BY is_night ORDER BY is_night DESC"
+6,"Contribution margin per order, night vs day",part=night | cm_per_order=-21.52; part=day | cm_per_order=97.17,"SELECT 'night' AS part, ROUND((SUM(net_revenue - rider - packaging)
+       - (SELECT COUNT(*) * 2300.0 FROM store_nights)) / COUNT(*), 2) AS cm_per_order
+FROM econ WHERE is_night = 1
+UNION ALL
+SELECT 'day', ROUND(AVG(net_revenue - rider - packaging), 2) FROM econ WHERE is_night = 0"
+7,Night contribution margin per order by city (worst first),city=Hyderabad | cm_per_order=-52.14; city=Gurugram | cm_per_order=-50.65; city=Mumbai | cm_per_order=-9.41; city=Bengaluru | cm_per_order=-1.77,"SELECT e.city, ROUND((SUM(net_revenue - rider - packaging)
+       - (SELECT COUNT(*) * 2300.0 FROM store_nights n WHERE n.city = e.city)) / COUNT(*), 2) AS cm_per_order
+FROM econ e WHERE is_night = 1 GROUP BY e.city ORDER BY cm_per_order"
+8,Night repeat rate (%),85.72,"WITH c AS (SELECT customer_id, COUNT(*) AS n FROM since WHERE is_night = 1 GROUP BY customer_id)
+SELECT ROUND(100.0 * AVG(n >= 2), 2) FROM c"
+9,"Refund rate (refunded GMV / GMV), night vs day (%)",part=night | refund_pct=2.72; part=day | refund_pct=1.81,"SELECT CASE is_night WHEN 1 THEN 'night' ELSE 'day' END AS part,
+       ROUND(100.0 * SUM(refund_amount) / SUM(gmv), 2) AS refund_pct
+FROM since GROUP BY is_night ORDER BY is_night DESC"
+10,Duplicate order rows removed,3702,SELECT COUNT(*) - COUNT(DISTINCT order_id || '|' || status) FROM raw_orders
+11,Raw rows stamped in UTC,102224,SELECT COUNT(*) FROM raw_orders WHERE created_at LIKE '%Z'
+12,"Night orders per ASSIGNED user since launch, and lift",grp=free_delivery | users=21098 | night_orders=15754 | per_user=0.7467 | lift_pct=14.85; grp=control | users=20902 | night_orders=13589 | per_user=0.6501 | lift_pct=0.0,"WITH per_user AS (
+  SELECT a.experiment_group AS grp, a.customer_id, COUNT(o.order_id) AS n
+  FROM assignment a
+  LEFT JOIN since o ON o.customer_id = a.customer_id AND o.is_night = 1
+  GROUP BY a.experiment_group, a.customer_id),
+g AS (SELECT grp, COUNT(*) AS users, SUM(n) AS night_orders, 1.0 * SUM(n) / COUNT(*) AS rate
+      FROM per_user GROUP BY grp)
+SELECT grp, users, night_orders, ROUND(rate, 4) AS per_user,
+       ROUND(100.0 * (rate / (SELECT rate FROM g WHERE grp = 'control') - 1), 2) AS lift_pct
+FROM g ORDER BY grp DESC"
