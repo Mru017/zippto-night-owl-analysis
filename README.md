@@ -1,4 +1,4 @@
-# 🦉 Zippto Night Owl: Are Late-Night Orders Making or Losing Money?
+# Zippto Night Owl🦉: Are Late-Night Orders Making or Losing Money?
 
 [![Live Dashboard](https://shields.io)](https://streamlit.app)
 [![Full Report](https://shields.io)](REPORT.md)
