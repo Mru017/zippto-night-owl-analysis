@@ -1,0 +1,10 @@
+issue,detection,rows_affected,fix,before,after
+Exact duplicate rows,All 15 columns identical,1133,Keep first,340249,339116
+Mixed UTC / IST timestamps,'Z' suffix (legacy_pos) = UTC. 102224 raw rows,102044,Add 5h30m before any night/week flag,339116,339116
+City aliases / case / trailing space,13 raw variants -> 4 cities,102281,Explicit alias map,339116,339116
+Near-duplicate rows (re-synced copy),"Same order_id+status; 1022 differ in city spelling only, 1547 in UTC/IST stamp",2569,All business fields verified equal after IST + city fix; keep one (app row first),339116,336547
+Test / QA orders,"is_test=True (all C_TEST_QA, GMV 1.00). 17 more test rows were already removed as duplicates",900,Drop,336547,335647
+Orphan foreign keys,customer / store / rider not in dimension,0,None left after test removal,335647,335647
+Refunds as negative rows,"status=REFUNDED, id '<parent>-R', 6h after parent",10005,Move to refund_amount on parent order,335647,325642
+Refund timestamp trap,"4303 flip night/day, 33 cross launch date",4303,Night/week/launch flags come from parent order,325642,325642
+Cancelled orders,status=CANCELLED,8661,Exclude,325642,316981
